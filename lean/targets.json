@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092322-A2EC-CapelCostaRicoFixedTGeodesicRenyiDPIAboveTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive definite density matrices $\\rho,\\sigma$, let $D_\\alpha^t$ be the geodesic Rényi divergence of Capel and Costa Rico.\n\n$$\nB_t(\\rho,\\sigma)=\\sigma^{-1/2}\\rho^t\\sigma^{-1/2},\n\\qquad\nD_\\alpha^t(\\rho\\|\\sigma)=\\frac{1}{\\alpha-1}\n\\log\\operatorname{Tr}\\!\\bigl[\\sigma^{1/2}\\rho^{\\alpha(1-t)}\\sigma^{1/2}B_t(\\rho,\\sigma)^\\alpha\\bigr].\n$$\n\nProve or disprove that for every real order $\\alpha>2$ and each fixed $t\\in[0,1]$, there exist finite-dimensional input and output spaces, a quantum channel $\\Phi$ between their matrix algebras, and positive definite input density matrices $\\rho,\\sigma$ with positive definite outputs, such that\n\n$$\nD_\\alpha^t(\\Phi(\\rho)\\|\\Phi(\\sigma))>D_\\alpha^t(\\rho\\|\\sigma).\n$$\n\nThis is the obstruction in the power-family clause of Open Problem 2, with the two endpoint parameters included as in the TrureTuring dossier.",
+          "title": "Failure of data processing for fixed-parameter geodesic Rényi divergences above order two",
+          "value": "This determines whether any interpolation parameter gives a geodesic Rényi divergence of order above two that contracts under all finite-dimensional quantum channels."
+        },
+        "zh": {
+          "statement": "对正定密度矩阵 $\\rho,\\sigma$，用 $D_\\alpha^t$ 表示 Capel 与 Costa Rico 定义的测地 Rényi 散度。\n\n$$\nB_t(\\rho,\\sigma)=\\sigma^{-1/2}\\rho^t\\sigma^{-1/2},\n\\qquad\nD_\\alpha^t(\\rho\\|\\sigma)=\\frac{1}{\\alpha-1}\n\\log\\operatorname{Tr}\\!\\bigl[\\sigma^{1/2}\\rho^{\\alpha(1-t)}\\sigma^{1/2}B_t(\\rho,\\sigma)^\\alpha\\bigr].\n$$\n\n求证或否证以下命题。对每个实数阶数 $\\alpha>2$ 和每个固定的 $t\\in[0,1]$，都存在有限维输入、输出空间，相应矩阵代数之间的量子信道 $\\Phi$，以及正定输入密度矩阵 $\\rho,\\sigma$，使两输出也正定，且\n\n$$\nD_\\alpha^t(\\Phi(\\rho)\\|\\Phi(\\sigma))>D_\\alpha^t(\\rho\\|\\sigma).\n$$\n\n这是开放问题 2 中幂函数族子问所考察的反例命题，按 TrureTuring 档案所定范围也纳入两个端点。",
+          "title": "阶数大于二时固定插值参数下测地 Rényi 散度的数据处理失效",
+          "value": "本题判定在阶数大于二时，是否有插值参数能使测地 Rényi 散度在所有有限维量子信道下都单调不增。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ángela Capel",
+          "Pablo Costa Rico"
+        ],
+        "locator": "arXiv:2608.15833v1, §12.1, Open Problem 2, power-family clause, PDF p. 110. Definition 3.6, p. 16, and §6, p. 41. 第 12.1 节开放问题 2 的幂函数族子问，PDF 第 110 页。第 16 页定义 3.6，第 41 页第 6 节。",
+        "path": "README.md",
+        "prior_credit": "Ángela Capel and Pablo Costa Rico define the divergence, prove DPI in the operator-convex power range and pose the question above order two. The fixed TrureTuring dossier records a written partial-trace solution in request #1013 and marks formal verification as pending.",
+        "revision": "684dd5ebf2e8da7ac8bbde2813d124d1770c79ba",
+        "sha256": "c94d17c63d80636793e38433ccb575d656ca682c643a6d58a194200f780178d2"
+      },
+      "state": "preparing",
+      "target_digest": "39595d30c8b72f73a65bd0d3c1dc65fe327e59d674cfe72361b9bd0b255658d7"
+    }
+  }
 }
