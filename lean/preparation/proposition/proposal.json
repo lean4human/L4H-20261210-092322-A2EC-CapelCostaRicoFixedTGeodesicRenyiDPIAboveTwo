@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive definite density matrices $\\rho,\\sigma$, let $D_\\alpha^t$ be the geodesic Rényi divergence of Capel and Costa Rico.\n\n$$\nB_t(\\rho,\\sigma)=\\sigma^{-1/2}\\rho^t\\sigma^{-1/2},\n\\qquad\nD_\\alpha^t(\\rho\\|\\sigma)=\\frac{1}{\\alpha-1}\n\\log\\operatorname{Tr}\\!\\bigl[\\sigma^{1/2}\\rho^{\\alpha(1-t)}\\sigma^{1/2}B_t(\\rho,\\sigma)^\\alpha\\bigr].\n$$",
+      "id": "divergence",
+      "lean_fragment": "noncomputable def CapelCostaRicoFixedTRenyi.matrixPower {d : ℕ}\n    (exponent : ℝ) (A : CapelCostaRicoFixedTRenyi.Mat d) :\n    CapelCostaRicoFixedTRenyi.Mat d :=\n  cfc (fun z : ℝ => z ^ exponent) A\n\n/-- The trace formula in Definition 3.6, equations (69) and (70). -/\nnoncomputable def CapelCostaRicoFixedTRenyi.divergence {d : ℕ}\n    (α t : ℝ) (ρ σ : CapelCostaRicoFixedTRenyi.Mat d) : ℝ :=\n  let sqrtSigma := cfc Real.sqrt σ\n  let invSqrtSigma := cfc (fun z : ℝ => (Real.sqrt z)⁻¹) σ\n  let B := invSqrtSigma * CapelCostaRicoFixedTRenyi.matrixPower t ρ * invSqrtSigma\n  let Q := (Matrix.trace (sqrtSigma * CapelCostaRicoFixedTRenyi.matrixPower (α * (1 - t)) ρ *\n    sqrtSigma * CapelCostaRicoFixedTRenyi.matrixPower α B)).re\n  Real.log Q / (α - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every real order $\\alpha>2$ and each fixed $t\\in[0,1]$, there exist finite-dimensional input and output spaces, a quantum channel $\\Phi$ between their matrix algebras, and positive definite input density matrices $\\rho,\\sigma$ with positive definite outputs, such that\n\n$$\nD_\\alpha^t(\\Phi(\\rho)\\|\\Phi(\\sigma))>D_\\alpha^t(\\rho\\|\\sigma).\n$$\n\nThis is the obstruction in the power-family clause of Open Problem 2, with the two endpoint parameters included as in the TrureTuring dossier.",
+      "id": "parameters-and-witnesses",
+      "lean_fragment": "  ∀ (α t : ℝ), 2 < α → 0 ≤ t → t ≤ 1 →\n    ∃ (dIn dOut : ℕ) (ρ σ : CapelCostaRicoFixedTRenyi.Mat dIn)\n      (Φ : CapelCostaRicoFixedTRenyi.Channel dIn dOut),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spaces are finite-dimensional complex Hilbert spaces, possibly of different dimensions. The matrices $\\rho,\\sigma$ and $\\Phi(\\rho),\\Phi(\\sigma)$ are positive definite with trace one. The map $\\Phi$ is complex-linear, completely positive and trace-preserving. Matrix powers are taken by spectral functional calculus and the logarithm is natural. The witnesses may depend on both $\\alpha$ and $t$.",
+      "id": "admissibility",
+      "lean_fragment": "      CapelCostaRicoFixedTRenyi.isFaithfulDensity ρ ∧\n      CapelCostaRicoFixedTRenyi.isFaithfulDensity σ ∧\n      CapelCostaRicoFixedTRenyi.isCPTP Φ ∧\n      CapelCostaRicoFixedTRenyi.isFaithfulDensity (Φ ρ) ∧\n      CapelCostaRicoFixedTRenyi.isFaithfulDensity (Φ σ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD_\\alpha^t(\\Phi(\\rho)\\|\\Phi(\\sigma))>D_\\alpha^t(\\rho\\|\\sigma).\n$$",
+      "id": "strict-increase",
+      "lean_fragment": "      CapelCostaRicoFixedTRenyi.divergence α t ρ σ <\n        CapelCostaRicoFixedTRenyi.divergence α t (Φ ρ) (Φ σ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-684dd5ebf2e8da7ac8bbde2813d124d1770c79ba",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a strict data-processing violation at each fixed pair of order and interpolation parameter in the dossier range, with an arbitrary pair of finite dimensions and a faithful input and output witness.",
+      "credit": "Ángela Capel and Pablo Costa Rico introduced the divergence and posed the power-family question in arXiv:2608.15833v1. The fixed TrureTuring dossier records the analytic partial-trace obstruction in request #1013 and its pending Lean verification.",
+      "motivation": "The geodesic power family interpolates between the Petz and geometric divergences. Capel and Costa Rico ask how far the fixed-parameter data-processing range extends above order two.",
+      "statement": "For positive definite density matrices $\\rho,\\sigma$, let $D_\\alpha^t$ be the geodesic Rényi divergence of Capel and Costa Rico.\n\n$$\nB_t(\\rho,\\sigma)=\\sigma^{-1/2}\\rho^t\\sigma^{-1/2},\n\\qquad\nD_\\alpha^t(\\rho\\|\\sigma)=\\frac{1}{\\alpha-1}\n\\log\\operatorname{Tr}\\!\\bigl[\\sigma^{1/2}\\rho^{\\alpha(1-t)}\\sigma^{1/2}B_t(\\rho,\\sigma)^\\alpha\\bigr].\n$$\n\nProve or disprove that for every real order $\\alpha>2$ and each fixed $t\\in[0,1]$, there exist finite-dimensional input and output spaces, a quantum channel $\\Phi$ between their matrix algebras, and positive definite input density matrices $\\rho,\\sigma$ with positive definite outputs, such that\n\n$$\nD_\\alpha^t(\\Phi(\\rho)\\|\\Phi(\\sigma))>D_\\alpha^t(\\rho\\|\\sigma).\n$$\n\nThis is the obstruction in the power-family clause of Open Problem 2, with the two endpoint parameters included as in the TrureTuring dossier.",
+      "title": "Failure of data processing for fixed-parameter geodesic Rényi divergences above order two"
+    },
+    "zh": {
+      "contribution": "冻结目标要求对档案闭区间中的每个固定参数与每个大于二的实数阶数，给出某对有限维数、一个量子信道和满秩态，使输出散度严格上升。",
+      "credit": "Ángela Capel 和 Pablo Costa Rico 定义了该散度并在 arXiv:2608.15833v1 提出幂函数族问题。固定 TrureTuring 档案将解析偏迹反例归于请求 #1013，并记载其完整 Lean 验证仍待完成。",
+      "motivation": "测地幂函数族在 Petz 散度与几何 Rényi 散度之间插值。Capel 和 Costa Rico 询问固定插值参数下的数据处理范围是否能延伸到阶数二以上。",
+      "statement": "对正定密度矩阵 $\\rho,\\sigma$，用 $D_\\alpha^t$ 表示 Capel 与 Costa Rico 定义的测地 Rényi 散度。\n\n$$\nB_t(\\rho,\\sigma)=\\sigma^{-1/2}\\rho^t\\sigma^{-1/2},\n\\qquad\nD_\\alpha^t(\\rho\\|\\sigma)=\\frac{1}{\\alpha-1}\n\\log\\operatorname{Tr}\\!\\bigl[\\sigma^{1/2}\\rho^{\\alpha(1-t)}\\sigma^{1/2}B_t(\\rho,\\sigma)^\\alpha\\bigr].\n$$\n\n求证或否证以下命题。对每个实数阶数 $\\alpha>2$ 和每个固定的 $t\\in[0,1]$，都存在有限维输入、输出空间，相应矩阵代数之间的量子信道 $\\Phi$，以及正定输入密度矩阵 $\\rho,\\sigma$，使两输出也正定，且\n\n$$\nD_\\alpha^t(\\Phi(\\rho)\\|\\Phi(\\sigma))>D_\\alpha^t(\\rho\\|\\sigma).\n$$\n\n这是开放问题 2 中幂函数族子问所考察的反例命题，按 TrureTuring 档案所定范围也纳入两个端点。",
+      "title": "阶数大于二时固定插值参数下测地 Rényi 散度的数据处理失效"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092322-A2EC-CapelCostaRicoFixedTGeodesicRenyiDPIAboveTwo",
+  "review_scope": {
+    "boundary_cases": "The dossier includes the Petz and geometric endpoints t = 0 and t = 1. α = 2 is outside the target and is covered by the paper’s positive DPI range.",
+    "correspondence": {
+      "conclusion": "Lean compares input divergence < output divergence at the same parameters. The displayed manuscript formulas place the output first and use the equivalent > direction.",
+      "correspondence": "The statement and both translations encode ∀ real α > 2 and t ∈ [0,1], followed by existential dimensions, input states and channel. The matrix formula and channel domain agree with the target definitions.",
+      "definitions": "Proposition 3.1, (51)–(52), and Definition 3.6, (69)–(70), give the inverse square root sandwich, trace of the ordered power product, and normalized natural logarithm.",
+      "hypotheses": "Faithful complex density matrices at input and output, complex linearity, complete positivity and trace preservation agree with paper §2 and §6, especially (216).",
+      "reviewer": "site-review-B1id2U1_PKfUbeabEEE7zt-ri03NRrQsKsHMX_9CFuw",
+      "scope": "The target tests failure of uniform finite-dimensional DPI at each parameter pair. The broader generator classification and a classification at prescribed input and output dimensions remain separate.",
+      "source_statement": "The frozen statement selects the finite-dimensional obstruction from arXiv:2608.15833v1, §12.1 item 2, with the closed t interval specified by the fixed dossier."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib for functional calculus, matrix order, tensor products and linear algebra. The accompanying analytic solution is recorded in the dossier as awaiting Lean verification.",
+    "domains": "Fin d indexes a basis of each finite-dimensional complex Hilbert space. Input and output sizes may differ, and all four matrices are positive definite with trace one.",
+    "nonvacuity": "The identity channel on positive-dimensional matrix algebras supplies admissible data. Trace one enforces positive dimensions, and strict increase requires a witness beyond an equality case.",
+    "preparer": "site-publication-684dd5ebf2e8da7ac8bbde2813d124d1770c79ba",
+    "reviewer": "site-review-B1id2U1_PKfUbeabEEE7zt-ri03NRrQsKsHMX_9CFuw",
+    "source_sha256": "c94d17c63d80636793e38433ccb575d656ca682c643a6d58a194200f780178d2",
+    "target_digest": "39595d30c8b72f73a65bd0d3c1dc65fe327e59d674cfe72361b9bd0b255658d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ángela Capel",
+      "Pablo Costa Rico"
+    ],
+    "locator": "arXiv:2608.15833v1, §12.1, Open Problem 2, power-family clause, PDF p. 110. Definition 3.6, p. 16, and §6, p. 41. 第 12.1 节开放问题 2 的幂函数族子问，PDF 第 110 页。第 16 页定义 3.6，第 41 页第 6 节。",
+    "path": "README.md",
+    "prior_credit": "Ángela Capel and Pablo Costa Rico define the divergence, prove DPI in the operator-convex power range and pose the question above order two. The fixed TrureTuring dossier records a written partial-trace solution in request #1013 and marks formal verification as pending.",
+    "revision": "684dd5ebf2e8da7ac8bbde2813d124d1770c79ba",
+    "sha256": "c94d17c63d80636793e38433ccb575d656ca682c643a6d58a194200f780178d2"
+  },
+  "source_digest": "c94d17c63d80636793e38433ccb575d656ca682c643a6d58a194200f780178d2",
+  "sources": {
+    "README.md": {
+      "sha256": "c94d17c63d80636793e38433ccb575d656ca682c643a6d58a194200f780178d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder CStarAlgebra Matrix MatrixOrder Matrix.Norms.L2Operator\n\nabbrev CapelCostaRicoFixedTRenyi.Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nabbrev CapelCostaRicoFixedTRenyi.Channel (dIn dOut : ℕ) :=\n  CapelCostaRicoFixedTRenyi.Mat dIn →ₗ[ℂ] CapelCostaRicoFixedTRenyi.Mat dOut\n\ndef CapelCostaRicoFixedTRenyi.isFaithfulDensity {d : ℕ}\n    (A : CapelCostaRicoFixedTRenyi.Mat d) : Prop :=\n  A.PosDef ∧ Matrix.trace A = 1\n\n/-- Tensor the map with the identity on the ancillary matrix algebra. -/\nnoncomputable def CapelCostaRicoFixedTRenyi.amplify {dIn dOut : ℕ}\n    (Φ : CapelCostaRicoFixedTRenyi.Channel dIn dOut) (k : ℕ) :\n    Matrix (Fin dIn × Fin k) (Fin dIn × Fin k) ℂ →ₗ[ℂ]\n      Matrix (Fin dOut × Fin k) (Fin dOut × Fin k) ℂ :=\n  let ancillaryBasis := Matrix.stdBasis ℂ (Fin k) (Fin k)\n  let inputBasis := (Matrix.stdBasis ℂ (Fin dIn) (Fin dIn)).tensorProduct ancillaryBasis\n  let outputBasis := (Matrix.stdBasis ℂ (Fin dOut) (Fin dOut)).tensorProduct ancillaryBasis\n  let coefficients := LinearMap.toMatrix inputBasis outputBasis\n    (TensorProduct.map Φ (LinearMap.id : CapelCostaRicoFixedTRenyi.Channel k k))\n  let inputPairs := Equiv.prodProdProdComm (Fin dIn) (Fin dIn) (Fin k) (Fin k)\n  let outputPairs := Equiv.prodProdProdComm (Fin dOut) (Fin dOut) (Fin k) (Fin k)\n  Matrix.toLin\n    (Matrix.stdBasis ℂ (Fin dIn × Fin k) (Fin dIn × Fin k))\n    (Matrix.stdBasis ℂ (Fin dOut × Fin k) (Fin dOut × Fin k))\n    (Matrix.reindex outputPairs inputPairs coefficients)\n\ndef CapelCostaRicoFixedTRenyi.isCPTP {dIn dOut : ℕ}\n    (Φ : CapelCostaRicoFixedTRenyi.Channel dIn dOut) : Prop :=\n  (∀ (k : ℕ) (X : Matrix (Fin dIn × Fin k) (Fin dIn × Fin k) ℂ),\n    X.PosSemidef → (CapelCostaRicoFixedTRenyi.amplify Φ k X).PosSemidef) ∧\n  ∀ A, Matrix.trace (Φ A) = Matrix.trace A\n\nnoncomputable def CapelCostaRicoFixedTRenyi.matrixPower {d : ℕ}\n    (exponent : ℝ) (A : CapelCostaRicoFixedTRenyi.Mat d) :\n    CapelCostaRicoFixedTRenyi.Mat d :=\n  cfc (fun z : ℝ => z ^ exponent) A\n\n/-- The trace formula in Definition 3.6, equations (69) and (70). -/\nnoncomputable def CapelCostaRicoFixedTRenyi.divergence {d : ℕ}\n    (α t : ℝ) (ρ σ : CapelCostaRicoFixedTRenyi.Mat d) : ℝ :=\n  let sqrtSigma := cfc Real.sqrt σ\n  let invSqrtSigma := cfc (fun z : ℝ => (Real.sqrt z)⁻¹) σ\n  let B := invSqrtSigma * CapelCostaRicoFixedTRenyi.matrixPower t ρ * invSqrtSigma\n  let Q := (Matrix.trace (sqrtSigma * CapelCostaRicoFixedTRenyi.matrixPower (α * (1 - t)) ρ *\n    sqrtSigma * CapelCostaRicoFixedTRenyi.matrixPower α B)).re\n  Real.log Q / (α - 1)\n\n/-- The power-family obstruction corresponding to Open Problem 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (α t : ℝ), 2 < α → 0 ≤ t → t ≤ 1 →\n    ∃ (dIn dOut : ℕ) (ρ σ : CapelCostaRicoFixedTRenyi.Mat dIn)\n      (Φ : CapelCostaRicoFixedTRenyi.Channel dIn dOut),\n      CapelCostaRicoFixedTRenyi.isFaithfulDensity ρ ∧\n      CapelCostaRicoFixedTRenyi.isFaithfulDensity σ ∧\n      CapelCostaRicoFixedTRenyi.isCPTP Φ ∧\n      CapelCostaRicoFixedTRenyi.isFaithfulDensity (Φ ρ) ∧\n      CapelCostaRicoFixedTRenyi.isFaithfulDensity (Φ σ) ∧\n      CapelCostaRicoFixedTRenyi.divergence α t ρ σ <\n        CapelCostaRicoFixedTRenyi.divergence α t (Φ ρ) (Φ σ)\n",
+    "state": "preparing",
+    "target_digest": "39595d30c8b72f73a65bd0d3c1dc65fe327e59d674cfe72361b9bd0b255658d7"
+  },
+  "target_id": "proposition"
+}

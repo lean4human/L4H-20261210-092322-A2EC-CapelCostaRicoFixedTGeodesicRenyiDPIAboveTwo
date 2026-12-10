@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At t = 0 the positive matrix zero power is the identity and (71) gives the Petz endpoint. At t = 1 the zero exponent on the left yields the geometric endpoint (72).",
+      "clause": "divergence",
+      "conclusion": "The trace of the ordered product is strictly positive and real by cyclicity and positive definite congruence, so taking Complex.re preserves Q and Real.log computes the logarithm in (70).",
+      "definitions": "Proposition 3.1, equations (51)–(52), gives the inverse square root sandwich defining B_t. Definition 3.6, equations (69)–(70), gives the ordered trace product and its logarithm divided by α − 1.",
+      "dependencies": "The definition uses the Mathlib continuous functional calculus cfc on the Hermitian positive matrices, Matrix.trace and Real.log. The positive domain makes the indicated real powers and reciprocal meaningful.",
+      "hypotheses": "Faithful density matrices make σ and B_t positive definite, so square roots, inverse square roots and the spectral real powers use positive spectra. The target assumes α > 2, hence α − 1 > 0.",
+      "nonvacuity": "Faithful pairs exist, for example a normalized identity paired with itself in any positive dimension, and the trace formula then gives Q = 1.",
+      "quantifiers": "At each real order and interpolation parameter of the target, the same formula is applied to the ordered input and output pairs, in their respective dimensions.",
+      "scope_and_credit": "Capel and Costa Rico supply the B_t representation and the power divergence. The frozen statement uses their invertible-state formula at all the allowed parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality endpoints t = 0 and t = 1 remain in scope by the dossier. Order two is excluded and the paper proves DPI there in Corollary 6.3.",
+      "clause": "parameters-and-witnesses",
+      "conclusion": "The existential conclusion supplies an admissible pair and a channel exhibiting strict increase for each fixed parameter pair. Both dimensions can be chosen with the witnesses.",
+      "definitions": "Mat d is the complex square matrix algebra indexed by Fin d, while Channel dIn dOut is a complex linear map between the two full matrix algebras.",
+      "dependencies": "The paper asks about the power family in §12.1, item 2. The fixed TrureTuring dossier states the precise all-parameter finite-dimensional obstruction adopted here.",
+      "hypotheses": "The two Lean bounds 0 ≤ t and t ≤ 1 encode the closed interval and the strict Lean bound 2 < α is exactly the prescribed order range.",
+      "nonvacuity": "The parameter assumptions admit α = 3 at the endpoints and in the interior. Trace one rules out Fin 0 for both the input and the output.",
+      "quantifiers": "The real α and t are universally quantified before dIn, dOut, the input pair and Φ are chosen, so the witnesses may depend on both parameters.",
+      "scope_and_credit": "The authors pose the fixed-parameter question, including a dimension aspect. The dossier fixes the closed-interval obstruction with existential dimensions. Specified-dimension DPI and general generator classification are separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-dimensional matrix algebras have trace zero, so the trace-one obligations exclude them. Common output support can be compressed as explained immediately after (216) when the output dimension is free.",
+      "clause": "admissibility",
+      "conclusion": "These conjunctions admit exactly witnesses of the displayed type, so both divergence evaluations use trace-one strictly positive inputs and the same CPTP channel for both images.",
+      "definitions": "isFaithfulDensity is positive definiteness and trace one. The standard matrix-unit tensor basis and reindexing in amplify implement Φ tensored with the identity, as required by isCPTP.",
+      "dependencies": "The channel predicate uses linear maps, tensor-product bases, reindexing and positivity from Mathlib. Paper §2, p. 9, gives the CPTP convention and §6, p. 41, gives the full-rank domain.",
+      "hypotheses": "The target asserts faithful density for ρ, σ, Φ(ρ) and Φ(σ) and isCPTP for the same complex-linear channel, matching §2 and the convention around (216).",
+      "nonvacuity": "The identity channel and normalized identity states satisfy the admissibility conditions in any positive dimension, giving a meaningful domain for the strict counterexample condition.",
+      "quantifiers": "For every natural ancillary size k, the channel tensor the identity must preserve positive semidefiniteness. Trace preservation is quantified over every input matrix.",
+      "scope_and_credit": "The full-rank input and output convention is that of Capel and Costa Rico. The dossier reports a particular partial trace, while the target allows any CPTP witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie cannot witness the strict comparison. The lower-order DPI results in Corollary 6.3 include order two, and the included t endpoints use the separate formulas (71)–(72).",
+      "clause": "strict-increase",
+      "conclusion": "The displayed greater-than comparison has the output on the left. The Lean less-than comparison places the input on the left, expressing the same strict violation of the DPI direction in (223).",
+      "definitions": "The input term is D on ρ and σ and the output term is D on Φ(ρ) and Φ(σ), with the state and reference arguments in the same order.",
+      "dependencies": "The comparison uses the real-valued divergence of equations (69)–(70). The frozen target states the existence claim and requires a separate proof to establish it.",
+      "hypotheses": "Both evaluations use the same α and t. The four positive trace-one conditions and the CPTP predicate precede the final strict inequality in the conjunction.",
+      "nonvacuity": "Equal states give equality under any admissible channel and therefore illustrate the strictness requirement. The dossier reports witnesses with positive gap for every allowed parameter pair.",
+      "quantifiers": "For each fixed α and t in the prescribed range, the strict comparison is required for the same pair and channel whose existence is asserted.",
+      "scope_and_credit": "Capel and Costa Rico pose the sharp-obstruction alternative. The dossier credits request #1013 with an analytic obstruction and explicitly records formal verification as pending.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33e12bf7c8a87a9deee185d53479730f9fd32c9acb0a3118e391b7a7bbc2e6e8",
+  "repository": "lean4human/L4H-20261210-092322-A2EC-CapelCostaRicoFixedTGeodesicRenyiDPIAboveTwo",
+  "reviewer_operation": "site-review-B1id2U1_PKfUbeabEEE7zt-ri03NRrQsKsHMX_9CFuw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the ordered trace and logarithmic normalization, the universal parameter range, existential dimensions and witnesses, the faithful CPTP domain, and the strict comparison. Every element is represented in the single frozen Lean proposition and its definitions. The paper supplies the divergence and channel convention, and the fixed dossier supplies the closed interval for the obstruction. The prescribed-dimension and general generator questions have independent scopes.",
+  "source_digest": "c94d17c63d80636793e38433ccb575d656ca682c643a6d58a194200f780178d2",
+  "target_id": "proposition"
+}
