@@ -24,6 +24,30 @@
           "value": "本题判定在阶数大于二时，是否有插值参数能使测地 Rényi 散度在所有有限维量子信道下都单调不增。"
         }
       },
+      "review": {
+        "boundary_cases": "The dossier includes the Petz and geometric endpoints t = 0 and t = 1. α = 2 is outside the target and is covered by the paper’s positive DPI range.",
+        "correspondence": {
+          "conclusion": "Lean compares input divergence < output divergence at the same parameters. The displayed manuscript formulas place the output first and use the equivalent > direction.",
+          "correspondence": "The statement and both translations encode ∀ real α > 2 and t ∈ [0,1], followed by existential dimensions, input states and channel. The matrix formula and channel domain agree with the target definitions.",
+          "definitions": "Proposition 3.1, (51)–(52), and Definition 3.6, (69)–(70), give the inverse square root sandwich, trace of the ordered power product, and normalized natural logarithm.",
+          "hypotheses": "Faithful complex density matrices at input and output, complex linearity, complete positivity and trace preservation agree with paper §2 and §6, especially (216).",
+          "reviewer": "site-review-B1id2U1_PKfUbeabEEE7zt-ri03NRrQsKsHMX_9CFuw",
+          "scope": "The target tests failure of uniform finite-dimensional DPI at each parameter pair. The broader generator classification and a classification at prescribed input and output dimensions remain separate.",
+          "source_statement": "The frozen statement selects the finite-dimensional obstruction from arXiv:2608.15833v1, §12.1 item 2, with the closed t interval specified by the fixed dossier."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib for functional calculus, matrix order, tensor products and linear algebra. The accompanying analytic solution is recorded in the dossier as awaiting Lean verification.",
+        "domains": "Fin d indexes a basis of each finite-dimensional complex Hilbert space. Input and output sizes may differ, and all four matrices are positive definite with trace one.",
+        "evidence": {
+          "audit_sha256": "68f638d0d07fcc792d620b419ae115246184ac50d475e208ed92aa848bf3c0a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33e12bf7c8a87a9deee185d53479730f9fd32c9acb0a3118e391b7a7bbc2e6e8"
+        },
+        "nonvacuity": "The identity channel on positive-dimensional matrix algebras supplies admissible data. Trace one enforces positive dimensions, and strict increase requires a witness beyond an equality case.",
+        "preparer": "site-publication-684dd5ebf2e8da7ac8bbde2813d124d1770c79ba",
+        "reviewer": "site-review-B1id2U1_PKfUbeabEEE7zt-ri03NRrQsKsHMX_9CFuw",
+        "source_sha256": "c94d17c63d80636793e38433ccb575d656ca682c643a6d58a194200f780178d2",
+        "target_digest": "39595d30c8b72f73a65bd0d3c1dc65fe327e59d674cfe72361b9bd0b255658d7"
+      },
       "source": {
         "authors": [
           "Ángela Capel",
@@ -35,7 +59,7 @@
         "revision": "684dd5ebf2e8da7ac8bbde2813d124d1770c79ba",
         "sha256": "c94d17c63d80636793e38433ccb575d656ca682c643a6d58a194200f780178d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39595d30c8b72f73a65bd0d3c1dc65fe327e59d674cfe72361b9bd0b255658d7"
     }
   }
